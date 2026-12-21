@@ -1,37 +1,16 @@
-import "beercss";
-import Image from "next/image";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons"
+import { faCode, faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { classNames } from "@/classnames";
+import { PixelPhotoFrame, PixelSpeechBubble } from "@/components/PixelFrames";
 import styles from "./page.module.css";
 
-const strengths = [
-  {
-    image: "/ai_operation.jpeg",
-    imageAlt: "AIを含むシステムのイメージ" ,
-    title: "機械学習モデルの本番運用",
-    content: "負荷分散、可観測性などを考慮して機械学習モデルを運用",
-  },
-  {
-    image: "/supercar.jpeg",
-    imageAlt: "高速化を表すスーパーカーのイメージ",
-    title: "高速化",
-    content: "学習プロセスやサービングにおけるボトルネックを可視化し、処理にかかる時間を削減",
-  },
-  {
-    image: "/graphs.jpeg",
-    imageAlt: "可視化されたデータを表すグラフのイメージ",
-    title: "実データの可視化・分析",
-    content: "既存のデータセット、評価指標では捉えきれていない特徴を見出し、現実に存在する課題を発見する",
-  },
-  {
-    image: "/legacy_system.jpeg",
-    imageAlt: "レガシーシステムのイメージ",
-    title: "レガシーシステムの改善",
-    content: "テストの追加、デプロイ自動化、Kubernetes化などの運用のモダナイゼーションを遂行",
-  },
-]
+const specialties = [
+  "自然言語処理 / 音声認識 / OCR / LLM開発",
+  "機械学習モデルの本番運用・高速化",
+  "実データの可視化・分析",
+  "レガシーシステムの改善・モダナイゼーション",
+  "難解プログラミング言語設計",
+];
 
 const career = [
   {
@@ -46,7 +25,7 @@ const career = [
   },
   {
     year: "2021–現在",
-    organization: (<><span>LINE Corp. →</span><br /><span>LINE WORKS Corp.</span></>),
+    organization: "LINE Corp. → LINE WORKS Corp.",
     work: "音声認識モデルの運用改善、OCRモデルの研究開発、LLMを用いたアプリケーション開発など",
   },
 ];
@@ -103,166 +82,177 @@ const posts = [
     date: "2018-01-05",
   },
   {
-    title: "ISUCON7本戦に学生枠で参加してきた & こうしていれば優勝できたかもしれない方法",
+    title:
+      "ISUCON7本戦に学生枠で参加してきた & こうしていれば優勝できたかもしれない方法",
     link: "https://nakario.hateblo.jp/entry/2017/12/10/003006",
     date: "2017-12-10",
   },
-]
+];
+
+function SectionHeading({ id, children }: { id: string; children: string }) {
+  return (
+    <h3 id={id} className={styles.sectionHeading}>
+      <span className={styles.bulletDot} aria-hidden="true" />
+      <span>{children}</span>
+    </h3>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <div className="responsive center-align">
-        <div className="center-align grey7 large-padding">
-            <div className={classNames(
-              styles.hero,
-              "middle-align center-align"
-            )}>
-              <h1 className="center-align">nakario</h1>
-            </div>
+    <div className={styles.page}>
+      <main className={styles.card}>
+        <div className={styles.profileGrid}>
+          <aside className={styles.leftColumn}>
+            <PixelSpeechBubble className={styles.bubbleWrap}>
+              <h1 className={styles.nameHeading}>nakario</h1>
+            </PixelSpeechBubble>
 
-            <div>
-              <h5 className="center-align">Research Engineer</h5>
-            </div>
+            <PixelPhotoFrame
+              src="./avatar.png"
+              alt="nakarioのアバター画像"
+              className={styles.avatarWrap}
+            />
 
-            <div className="small-space" />
+            <nav className={styles.linksNav} aria-label="外部リンク">
+              <a
+                id="link-github"
+                href="https://github.com/nakario"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.linkItem}
+              >
+                <span className={styles.linkIcon} aria-hidden="true">
+                  <FontAwesomeIcon icon={faGithub} />
+                </span>
+                <span>github.com/nakario</span>
+              </a>
+              <a
+                id="link-email"
+                href="mailto:nakario.jp@gmail.com"
+                className={styles.linkItem}
+              >
+                <span className={styles.linkIcon} aria-hidden="true">
+                  <FontAwesomeIcon icon={faEnvelope} />
+                </span>
+                <span>nakario.jp@gmail.com</span>
+              </a>
+              <a
+                id="link-opelang"
+                href="https://nakario.github.io/opelang/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.linkItem}
+              >
+                <span className={styles.linkIcon} aria-hidden="true">
+                  <FontAwesomeIcon icon={faCode} />
+                </span>
+                <span>Opelang</span>
+              </a>
+            </nav>
+          </aside>
 
-            <div className="center-align middle-align">
-              <nav className="center-align middle-align">
-                <a href="https://github.com/nakario" className="center-align middle-align">
-                  <i className="small">
-                    <FontAwesomeIcon icon={faGithub} />
-                  </i>
-                  <span className="left-margin tiny-margin large-text">nakario</span>
-                </a>
-                <a href="mailto:nakario.jp@gmail.com" className="center-align middle-align">
-                  <i className="small">
-                    <FontAwesomeIcon icon={faEnvelope} />
-                  </i>
-                  <span className="left-margin tiny-margin large-text">nakario.jp@gmail.com</span>
-                </a>
-              </nav>
-            </div>
-          </div>
-      </div>
-      <main className="responsive center-align white-text">
+          <div className={styles.rightColumn}>
+            <h2 className={styles.roleTitle}>
+              <span className={styles.rolePart}>リサーチエンジニア</span>{" "}
+              <span className={styles.rolePart}>/ プログラマー</span>
+            </h2>
 
-        <div className="large-space" />
+            <section className={styles.section} aria-labelledby="heading-specialties">
+              <SectionHeading id="heading-specialties">専門</SectionHeading>
+              <ul className={styles.plainList}>
+                {specialties.map((item) => (
+                  <li key={item} className={styles.plainListItem}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-        <section>
-          <h2 className="center-align">自己紹介</h2>
-          <div className="grid">
-            <div className="s1 l2" />
-            <div className="s10 l8">
-              <span>
-                研究の成果物を世に出したり、その過程を効率化することに重きを置くリサーチエンジニア。
-                自然言語処理、音声認識ときて最近はOCRとLLMも業務で担当中。
-                プログラミング言語はサーバーサイドやCLIにはGoを、書き捨てのスクリプトや機械学習にはPythonをメインに使用。
-                データの可視化やGUIでの操作が必要な際にはTypeScript (+HTML/CSS)を使うことも。
-                趣味は難解プログラミング言語の作成。
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <div className="large-space" />
-
-        <section>
-          <h2 className="center-align">得意なこと</h2>
-          <div className="s">
-          {
-              strengths.map(a => (
-                <article key={a.title} className="no-padding">
-                  <div className="">
-                    <Image className="responsive small-height" src={a.image} alt="" width={640} height={480} />
-                  </div>
-                  <div className="small-height padding">
-                    <h5 className="center-align">{a.title}</h5>
-                    <p>{a.content}</p>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-          <div className="m l grid">
-            {
-              strengths.map(a => (
-                <article key={a.title} className="m12 l6 no-padding no-margin small-height">
-                  <div className="grid no-space">
-                    <div className="s6">
-                      <Image className="responsive small-height" src={a.image} alt={a.imageAlt} fill={true} />
+            <section className={styles.section} aria-labelledby="heading-awards">
+              <SectionHeading id="heading-awards">受賞</SectionHeading>
+              <ul className={styles.plainList}>
+                <li className={styles.plainListItem}>
+                  <div className={styles.awardGroup}>
+                    <div>
+                      <a
+                        id="link-contest"
+                        href="https://yhara.github.io/nandoku/index_ja.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.inlineLink}
+                      >
+                        2026年 難読プログラミング言語デザインコンテスト優勝
+                      </a>
                     </div>
-                    <div className="s6 padding left-align">
-                      <h5>{a.title}</h5>
-                      <p>{a.content}</p>
+                    <div className={styles.awardSub}>
+                      (
+                      <a
+                        id="link-award-opelang"
+                        href="https://nakario.github.io/opelang/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.inlineLink}
+                      >
+                        Opelang
+                      </a>
+                      )
                     </div>
                   </div>
-                </article>
-              ))
-            }
+                </li>
+              </ul>
+            </section>
+
+            <hr className={styles.divider} />
+
+            <section className={styles.section} aria-labelledby="heading-career">
+              <SectionHeading id="heading-career">経歴</SectionHeading>
+              <ul className={styles.circleList}>
+                {career.map((item) => (
+                  <li key={item.year} className={styles.circleListItem}>
+                    <span className={styles.circleMarker} aria-hidden="true">
+                      ○
+                    </span>
+                    <div className={styles.careerBody}>
+                      <div className={styles.careerHeader}>
+                        <span className={styles.careerYear}>{item.year}</span>
+                        <span className={styles.careerOrg}>{item.organization}</span>
+                      </div>
+                      <span className={styles.careerWork}>{item.work}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section className={styles.section} aria-labelledby="heading-posts">
+              <SectionHeading id="heading-posts">記事</SectionHeading>
+              <ul className={styles.circleList}>
+                {posts.map((post) => (
+                  <li key={post.link} className={styles.circleListItem}>
+                    <span className={styles.circleMarker} aria-hidden="true">
+                      ○
+                    </span>
+                    <div className={styles.postLine}>
+                      <a
+                        href={post.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.inlineLink}
+                      >
+                        {post.title}
+                      </a>
+                      <span className={styles.postDate}>({post.date})</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
-        </section>
-
-        <div className="large-space" />
-
-        <section>
-          <h2 className="center-align">ポスト</h2>
-          <div className="grid">
-            <div className="m1 l2" />
-            <div className="s12 m10 l8 small-height scroll">
-              <table className="stripes">
-                <tbody>
-                  {
-                    posts.map(p => (
-                      <tr key={p.title}>
-                        <td>
-                          <a href={p.link}>{p.title}</a>
-                        </td>
-                        <td className={styles["min-bugfix"]}>{p.date}</td>
-                      </tr>
-                    ))
-                  }
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <div className="large-space" />
-
-        <section>
-          <h2 className="center-align">経歴</h2>
-          <div className="grid">
-            <div className="s0 m1 l2" />
-            <table className="s12 m10 l8 stripes">
-              <thead>
-                <tr>
-                  <th className={styles["min-bugfix"]}>年</th>
-                  <th className={styles["min-bugfix"]}>所属</th>
-                  <th>業績</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  career.map(position => 
-                    <tr key={position.year}>
-                      <td className={styles["min-bugfix"]}>{position.year}</td>
-                      <td className={styles["min-bugfix"]}><div>{position.organization}</div></td>
-                      <td>{position.work}</td>
-                    </tr>
-                  )
-                }
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div className="large-space" />
-
+        </div>
       </main>
-      <div className="center-align">
-        <p>© 2024 nakario</p>
-      </div>
-    </>
+
+      <footer className={styles.footer}>© 2026 nakario</footer>
+    </div>
   );
 }
