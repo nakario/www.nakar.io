@@ -12,7 +12,7 @@ const specialties = [
   "難解プログラミング言語設計",
 ];
 
-const career = [
+const career: { year: string; organization: string; work?: string }[] = [
   {
     year: "2018–2019",
     organization: "yodayoda, Inc.",
@@ -24,13 +24,23 @@ const career = [
     work: "RAGを用いた日英翻訳モデルの改善を研究（修士卒）",
   },
   {
-    year: "2021–現在",
+    year: "2021–2025",
     organization: "LINE Corp. → LINE WORKS Corp.",
     work: "音声認識モデルの運用改善、OCRモデルの研究開発、LLMを用いたアプリケーション開発など",
+  },
+  {
+    year: "2025–現在",
+    organization: "Gen-AX株式会社",
+    work: "音声対話AIの研究開発",
   },
 ];
 
 const posts = [
+  {
+    title: "カッコつけないPythonプログラミング 〜()[]{}禁止Python〜",
+    link: "https://qiita.com/nakario/items/2d8a163206c06785307c",
+    date: "2025-12-16",
+  },
   {
     title: "ISUCON13、久々の現地参加してきました（百万円ドリブン：11位）",
     link: "https://nakario.hateblo.jp/entry/2023/12/04/002631",
@@ -218,7 +228,9 @@ export default function Home() {
                         <span className={styles.careerYear}>{item.year}</span>
                         <span className={styles.careerOrg}>{item.organization}</span>
                       </div>
-                      <span className={styles.careerWork}>{item.work}</span>
+                      {item.work ? (
+                        <span className={styles.careerWork}>{item.work}</span>
+                      ) : null}
                     </div>
                   </li>
                 ))}
