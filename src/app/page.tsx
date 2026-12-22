@@ -5,34 +5,10 @@ import { PixelPhotoFrame, PixelSpeechBubble } from "@/components/PixelFrames";
 import styles from "./page.module.css";
 
 const specialties = [
-  "自然言語処理 / 音声認識 / OCR / LLM開発",
-  "機械学習モデルの本番運用・高速化",
-  "実データの可視化・分析",
-  "レガシーシステムの改善・モダナイゼーション",
+  "音声対話AI開発",
+  "自然言語処理システム開発",
+  "機械学習システム運用・高速化",
   "難解プログラミング言語設計",
-];
-
-const career: { year: string; organization: string; work?: string }[] = [
-  {
-    year: "2018–2019",
-    organization: "yodayoda, Inc.",
-    work: "iOSアプリ・サーバ開発。PjMとしてエンジニアリングチームをリード",
-  },
-  {
-    year: "2018, 2019–2021",
-    organization: "京都大学 黒橋研究室",
-    work: "RAGを用いた日英翻訳モデルの改善を研究（修士卒）",
-  },
-  {
-    year: "2021–2025",
-    organization: "LINE Corp. → LINE WORKS Corp.",
-    work: "音声認識モデルの運用改善、OCRモデルの研究開発、LLMを用いたアプリケーション開発など",
-  },
-  {
-    year: "2025–現在",
-    organization: "Gen-AX株式会社",
-    work: "音声対話AIの研究開発",
-  },
 ];
 
 const posts = [
@@ -215,28 +191,6 @@ export default function Home() {
 
             <hr className={styles.divider} />
 
-            <section className={styles.section} aria-labelledby="heading-career">
-              <SectionHeading id="heading-career">経歴</SectionHeading>
-              <ul className={styles.circleList}>
-                {career.map((item) => (
-                  <li key={item.year} className={styles.circleListItem}>
-                    <span className={styles.circleMarker} aria-hidden="true">
-                      ○
-                    </span>
-                    <div className={styles.careerBody}>
-                      <div className={styles.careerHeader}>
-                        <span className={styles.careerYear}>{item.year}</span>
-                        <span className={styles.careerOrg}>{item.organization}</span>
-                      </div>
-                      {item.work ? (
-                        <span className={styles.careerWork}>{item.work}</span>
-                      ) : null}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
             <section className={styles.section} aria-labelledby="heading-posts">
               <SectionHeading id="heading-posts">記事</SectionHeading>
               <ul className={styles.circleList}>
@@ -264,7 +218,22 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className={styles.footer}>© 2026 nakario</footer>
+      <footer className={styles.footer}>
+        <p className={styles.parodyNote}>
+          ※このサイトは『ゴジラ S.P ＜シンギュラポイント＞』の作中プロフィール画面を再現したパロディです（
+          <a
+            id="link-parody-source"
+            href="https://gist.github.com/yhara/787df8607ce8a1fbe4b5043b53e4c6c3"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footerLink}
+          >
+            元ネタ
+          </a>
+          ）
+        </p>
+        <p>© 2026 nakario</p>
+      </footer>
     </div>
   );
 }
