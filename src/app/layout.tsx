@@ -7,6 +7,7 @@ const mPlus1p = M_PLUS_1p({
   weight: ["400", "500", "700", "800"],
   variable: "--font-sans",
   display: "swap",
+  preload: false,
 });
 
 const pixelifySans = Pixelify_Sans({
@@ -14,6 +15,7 @@ const pixelifySans = Pixelify_Sans({
   weight: ["600", "700"],
   variable: "--font-pixel",
   display: "swap",
+  preload: false,
 });
 
 const siteTitle = "nakario";
@@ -36,6 +38,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "nakario — 2026年 難読プログラミング言語デザインコンテスト優勝 (Opelang)",
       },
     ],
